@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rikkei BookStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bs-primary: #a9172a; /* Màu đỏ sẫm thương hiệu */
+            --bs-dark: #212529;
+        }
+
+        /* Navbar theo phong cách image_484e37.png */
+        .navbar {
+            background-color: #212529 !important;
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #adb5bd !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff !important;
+        }
+
+        .product-card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+        }
+        .product-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        .product-desc {
+            font-size: 0.9rem;
+            color: #6c757d;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-brand {
+            background-color: var(--bs-primary);
+            color: white;
+            border: none;
+        }
+        .btn-brand:hover {
+            background-color: #8b1322;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Rikkei BookStore</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav flex-column flex-lg-row ms-lg-auto mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Sách Mới</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Khuyến Mãi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="text-center fw-bold mb-5">Sách Nổi Bật</h2>
+        
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 product-card">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=400" class="card-img-top product-img" alt="Hành Trình Về Phương Đông">
+                    <div class="card-body">
+                        <h5 class="product-title text-dark">Hành Trình Về Phương Đông</h5>
+                        <p class="product-desc">Một tác phẩm kinh điển khám phá những giá trị tâm linh và triết lý đặc sắc của người phương Đông qua góc nhìn của các học giả phương Tây.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fw-bold text-danger">129.000đ</span>
+                            <button class="btn btn-brand btn-sm px-3" data-bs-toggle="modal" data-bs-target="#confirmModal">Mua ngay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 product-card">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=400" class="card-img-top product-img" alt="Sách">
+                    <div class="card-body">
+                        <h5 class="product-title text-dark">Lập Trình Web Với React</h5>
+                        <p class="product-desc">Hướng dẫn chi tiết từ cơ bản đến nâng cao về ReactJS và hệ sinh thái của nó trong việc xây dựng ứng dụng hiện đại.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fw-bold text-danger">250.000đ</span>
+                            <button class="btn btn-brand btn-sm px-3" data-bs-toggle="modal" data-bs-target="#confirmModal">Mua ngay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 product-card">
+                    <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=400" class="card-img-top product-img" alt="Sách">
+                    <div class="card-body">
+                        <h5 class="product-title text-dark">Tư Duy Thiết Kế UI/UX</h5>
+                        <p class="product-desc">Khám phá quy trình tạo ra những trải nghiệm người dùng tuyệt vời và giao diện trực quan bắt mắt.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fw-bold text-danger">185.000đ</span>
+                            <button class="btn btn-brand btn-sm px-3" data-bs-toggle="modal" data-bs-target="#confirmModal">Mua ngay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="confirmModalLabel">Thông báo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="text-success mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-bag-check-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M10.5 3.5a2.5 2.5 0 0 0-5 0V4h5zm1 0V4H15v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4h3.5v-.5a3.5 3.5 0 1 1 7 0m-.646 5.354a.5.5 0 0 0-.708-.708L7.5 10.793 6.354 9.646a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"/>
+                        </svg>
+                    </div>
+                    <h5>Đã thêm vào giỏ hàng thành công!</h5>
+                    <p class="text-muted">Cảm ơn bạn đã lựa chọn Rikkei BookStore.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Tiếp tục xem</button>
+                    <button type="button" class="btn btn-brand px-4">Thanh toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
